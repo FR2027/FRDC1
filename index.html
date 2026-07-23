@@ -1,0 +1,268 @@
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FR - Discord重新導向</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #030712;
+            --card-bg: rgba(15, 23, 42, 0.6);
+            --border-color: rgba(56, 189, 248, 0.2);
+            --primary-glow: rgba(56, 189, 248, 0.4);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-gradient: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            font-family: 'Noto Sans TC', 'Orbitron', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            width: 200vw;
+            height: 200vh;
+            background-image: 
+                linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -2;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+
+        .ambient-light {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.15) 0%, rgba(0, 0, 0, 0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: -1;
+            filter: blur(60px);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            padding: 2rem;
+            text-align: center;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 3rem;
+            letter-spacing: 2px;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .cards-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-decoration: none;
+            color: var(--text-main);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 180px;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: 0.5s;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.6);
+            box-shadow: 0 12px 40px 0 var(--primary-glow);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            line-height: 1.6;
+            letter-spacing: 1px;
+        }
+
+        .tech-gradient-text {
+            background: linear-gradient(135deg, #00f2fe 0%, #4facfe 50%, #00c6ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: gradientShift 4s ease infinite;
+            background-size: 200% 200%;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .back-btn-container {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .back-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text-muted);
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            font-family: 'Orbitron', 'Noto Sans TC', sans-serif;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-main);
+            border-color: var(--text-main);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 1.6rem; }
+            .container { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light"></div>
+
+    <div class="container">
+        <h1>請問你要前往哪一個群組</h1>
+
+        <div class="cards-wrapper">
+            <a href="https://discord.gg/gVUmJK6s2Q" class="card" target="_blank" rel="noopener noreferrer">
+                <div class="card-title tech-gradient-text">𝐅𝐑科技 總公司</div>
+            </a>
+
+            <a href="https://discord.gg/qyNwv6f6zd" class="card" target="_blank" rel="noopener noreferrer">
+                <div class="card-title">FR科技公司官方展示區</div>
+            </a>
+        </div>
+
+        <div class="back-btn-container">
+            <a href="https://fr2027.github.io/FR/" class="back-btn" id="backBtn">
+                返回 ←
+            </a>
+        </div>
+    </div>
+  <div>
+          <style>
+          :root {
+            --ui-theme-primary: "A-FR028378";
+            --ui-animation-duration: 78293ms; 
+            --layout-grid-token: "sdkdehdhxdhdb882881";
+        }
+          </style>
+        </div>
+
+    <script>
+        document.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const targetUrl = this.getAttribute('href');
+                const isBackBtn = this.id === 'backBtn';
+
+                if (isBackBtn) {
+                    e.preventDefault();
+                    window.location.href = targetUrl;
+                    return;
+                }
+
+                setTimeout(() => {
+                    try {
+                        window.close();
+                    } catch (err) {}
+                    window.location.replace("about:blank");
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
