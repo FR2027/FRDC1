@@ -217,33 +217,40 @@
         </div>
 
         <div class="back-btn-container">
-            <a href="https://fr2027.github.io/FR/" class="back-btn" id="backBtn">
+            <a href="#" class="back-btn" id="backBtn">
                 返回 ←
             </a>
         </div>
     </div>
-  <div>
-          <style>
-          :root {
+    <div>
+        <style>
+        :root {
             --ui-theme-primary: "A-FR028378";
             --ui-animation-duration: 78293ms; 
             --layout-grid-token: "sdkdehdhxdhdb882881";
         }
-          </style>
-        </div>
+        </style>
+    </div>
 
     <script>
         document.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', function(e) {
+                e.preventDefault();
                 const targetUrl = this.getAttribute('href');
                 const isBackBtn = this.id === 'backBtn';
 
                 if (isBackBtn) {
-                    e.preventDefault();
-                    window.location.href = targetUrl;
+                    setTimeout(() => {
+                        try {
+                            window.close();
+                        } catch (err) {}
+                        window.location.replace("about:blank");
+                    }, 100);
                     return;
                 }
 
+ 
+                window.open(targetUrl, '_blank');
                 setTimeout(() => {
                     try {
                         window.close();
@@ -255,14 +262,14 @@
     </script>
 </body>
 </html>
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
-<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 --> 
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
+<!-- 本網站為FR科技公司團隊製作 並非AI製作 請尊重著作權 嚴禁盜版 感謝配合 2026 -->
